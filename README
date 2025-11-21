@@ -1,0 +1,123 @@
+GHEORGHITA Andrei - grupa 313 CA
+
+In codul meu am creeat intai structurile necesare de
+care m-am ajutat sa ma deplasez in lista de taburi si
+in stivele care contin istoricul de pagini precedent
+paginii curente si cele care s-au deschis dupa pagina
+curenta.
+
+Am inceput sa-mi fac functii pentru fiecare comanda
+pentru a-mi usura treaba atunci cand sunt apelate in
+main. Mi-am facut functia de creare a browserului cu
+nodurile care pointeaza catre structurile tab 
+corespunzatoare lor. Pentru nodul santinela am atribuit
+doar id-ul -1 pentru o deplasare in lista simplificata si
+pentru nodul de dupa santinela, head-ul, am atribuit
+pagina initiala care era prezenta pentru orice tab deschis,
+cu url-ul: https://acs.pub.ro/ si cu descrierea "Computer
+Science" pentru care am alocat memoria strict necesara si
+am facut legaturile intre cele doua noduri.
+
+In main am creat vectorul de pagini si am deschis fisierele
+din care am citit si in care am scris datele.
+
+Apoi am inceput sa implementez comenzile:
+
+NEW_TAB
+
+Am folosit o singura functie, cea de "add_tab", care adauga
+un tab la lista de taburi si functia retine id-ul ultimului
+tab adaugat si am facut legaturile intre noul nod si restul
+listei si am setat adresa tabului nod curent ca fiind noul
+nod si adresa catre continut am atribuit-o la tabul curent
+al browser-ului.
+
+CLOSE
+
+La aceasta comanda daca se incearca sa se inchida nodul head,
+cu id 0, se afiseaza mesajul de eroare, dar daca incearca sa se
+inchida alt tab atunci functia "close" inchide nodul tab curent 
+prin a elibera memoria ocupata de stivele forward si backward
+din structura tab, dar si pagina curenta care era deschisa la
+tabul pe care vreau sa-l inchid apoi eliberez memoria pentru
+intreaga structura tab si pentru nodul care face legaturile.
+
+OPEN
+
+Se cauta tabul in lista de taburi prin verificarea fiecarui id
+al fiecarui nod, iar daca nu exista id-ul se afiseaza mesajul
+de eroare. Daca tabul exista atunci apelez comanda "open" si
+tabul curent se seteaza la cel cu care are acelasi id.
+
+NEXT
+
+Se schimba tabul curent la tabul urmator prin parcurgere la
+dreapta. Acest lucru se realizeaza cu ajutorul comenzii "next".
+
+PREV
+
+In aceasta functie se schimba tabul curent la tabul precedent
+prin parcurgere la stanga. Acest lucru se realizeaza cu ajutorul
+functiei "prev".
+
+PRINT
+
+Printeaza id-urile fiecarui tab din browser ramas si printeaza si
+descrierea paginii curente.
+
+PAGE
+
+La comanda aceasta mai intai am verificat daca exista pagina cu
+id-ul primit la comanda, iar daca o gasesc ii retin pozitia in
+vectorul de pagini si apelez functia "page" prin care mut pagina
+curenta in stiva backward si pagina curenta devine cea accesata
+in momentul comenzii. Stiva forward se elibereaza daca contine
+elemente.
+
+BACKWARD
+
+Aici am folosit mai multe functii pentru a face aceasta operatie,
+iar ambele sunt apelate in functia "backward". Functia 
+"get_last_page_backwardStack" returneaza ultima pagina adaugata 
+in stiva backward. Daca stiva backward este goala nu se returneaza 
+nimic, dar daca stiva backward are cel putin un element este extras. 
+Pagina curenta este adaugata la stiva forward, iar apoi creez o 
+copie pentru pagina "last" si copiez structura in structura "copy"
+pentru a da free in siguranta la continutul lui "last", iar apoi
+pagina curenta pointeaza la copy, iar acest lucru se face in
+siguranta deoarece o eliberez inainte.
+
+FORWARD
+
+Procesul este asemanator ca cel intalnit la comanda BACKWARD.
+Am folosit doua functii pentru a face aceasta operatie,
+iar ambele sunt apelate in functia "forward". Functia 
+"get_last_page_forwardStack" returneaza ultima pagina adaugata 
+in stiva forward. Daca stiva forward este goala nu se returneaza 
+nimic, dar daca stiva forward are cel putin un element este extras. 
+Pagina curenta este adaugata la stiva backward, iar apoi creez o 
+copie pentru pagina "last" si copiez structura in structura "copy"
+pentru a da free in siguranta la continutul lui "last", iar apoi
+pagina curenta pointeaza la copy, iar acest lucru se face in
+siguranta deoarece o eliberez inainte.
+
+PRINT_HISTORY
+
+Si in functia aceasta se verifica daca id-ul primit este existent,
+iar daca nu e se afiseaza mesajul de eroare, dar daca id-ul exista
+atunci se apeleaza functia "print_history" la care creez o stiva
+auxiliara in care introduc elementele, incepand cu primul, pe rand,
+din stiva forward in stiva temp, iar apoi pentru a avea afisat
+istoricul in ordine se printeaza in fisier url-urile din stiva
+temporara, apoi url-ul de la pagina curenta si url-urile din stiva
+backward, iar la final se elibereaza stiva temporara.
+
+La finalul functiei main se apeleaza functia "free_browser" care
+elibereaza pentru fiecare element din lista de taburi stivele ce
+contin istoricul de pagini, descrierea paginii curente si pagina,
+tabul curent, structura tab si structura nod care trimite catre
+un tab, dar si functia "free_pages" care elibereaza memoria ocupata
+de paginile alocate la inceputul functiei "main".
+
+Punctajul meu pe teste este de 100 (95p teste + 5p README) si 20p
+valgrind.
